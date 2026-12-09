@@ -36,23 +36,25 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    html, body {
+    html {
       width: 100%;
       min-height: 100%;
+      overflow-y: auto;
+      overflow-x: clip;
+      -webkit-overflow-scrolling: touch;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      width: 100%;
+      min-height: 100vh;
       background-color: #051611;
       color: var(--ink-dark);
       font-family: var(--font-sans);
       font-size: 14px;
       line-height: 1.55;
-      overflow-x: hidden;
-      overscroll-behavior-y: none;
-    }
-
-    /* Desktop framing so 360-430px mobile microsite looks like a luxury mobile showcase */
-    body {
-      display: flex;
-      justify-content: center;
-      align-items: flex-start;
+      overflow-y: visible;
+      overflow-x: clip;
       background-image:
         radial-gradient(circle at 20% 20%, rgba(216, 180, 103, 0.08) 0%, transparent 45%),
         radial-gradient(circle at 80% 80%, rgba(122, 28, 46, 0.14) 0%, transparent 50%);
@@ -62,11 +64,11 @@
       position: relative;
       width: 100%;
       max-width: 430px;
-      min-height: 100dvh;
+      min-height: 100vh;
+      margin: 0 auto;
       background-color: var(--parchment);
       box-shadow: 0 24px 80px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(216, 180, 103, 0.25);
-      overflow-x: hidden;
-      /* Subtle handmade paper texture via layered radial noise */
+      overflow-x: clip;
       background-image:
         radial-gradient(rgba(159, 115, 36, 0.05) 1px, transparent 0),
         radial-gradient(rgba(12, 59, 46, 0.03) 1px, transparent 0),
@@ -150,7 +152,7 @@
       transform: translateX(-50%);
       width: 100%;
       max-width: 430px;
-      height: 100dvh;
+      height: 100vh;
       pointer-events: none;
       z-index: 45;
     }
@@ -260,6 +262,7 @@
       transform: translateX(-50%);
       width: 100%;
       max-width: 430px;
+      height: 100vh;
       height: 100dvh;
       z-index: 100;
       background: radial-gradient(circle at 50% 35%, #2b1329 0%, #13251f 55%, #061410 100%);
@@ -278,7 +281,6 @@
       pointer-events: none;
     }
 
-    /* Dusk Haveli Silhouette & Lanterns Backdrop */
     .haveli-backdrop {
       position: absolute;
       inset: 0;
@@ -301,7 +303,6 @@
       100% { transform: rotate(4deg); }
     }
 
-    /* 3D Invitation Folder */
     .book-stage {
       position: relative;
       z-index: 10;
@@ -336,7 +337,6 @@
       transform-style: preserve-3d;
       transition: transform 1.25s cubic-bezier(0.32, 0.72, 0.24, 1);
       cursor: pointer;
-      /* Deep Emerald Velvet Texture */
       background:
         radial-gradient(circle at 30% 25%, rgba(26, 102, 81, 0.55) 0%, transparent 60%),
         repeating-linear-gradient(45deg, rgba(255,255,255,0.015) 0px, rgba(255,255,255,0.015) 2px, transparent 2px, transparent 4px),
@@ -351,7 +351,6 @@
       transform: rotateY(-158deg);
     }
 
-    /* Spine groove */
     .book-cover::before {
       content: '';
       position: absolute;
@@ -425,6 +424,7 @@
     #hero-section {
       position: relative;
       width: 100%;
+      min-height: 100vh;
       min-height: 100dvh;
       padding: calc(46px + env(safe-area-inset-top)) 20px calc(24px + env(safe-area-inset-bottom));
       display: flex;
@@ -432,7 +432,6 @@
       align-items: center;
       justify-content: space-between;
       text-align: center;
-      overflow: hidden;
     }
 
     .hero-arch-card {
@@ -576,7 +575,6 @@
       user-select: none;
     }
 
-    /* Top Brass Scroll Rod */
     .scroll-rod {
       position: relative;
       height: 18px;
@@ -602,12 +600,11 @@
     .scroll-rod::before { left: -6px; }
     .scroll-rod::after { right: -6px; }
 
-    /* Unrolling Parchment Body */
     .farman-body {
       position: relative;
       width: 90%;
       margin: -2px auto 0;
-      height: 68px; /* Expands to ~330px when pulled */
+      height: 68px;
       overflow: hidden;
       background:
         radial-gradient(circle at 50% 50%, rgba(255, 252, 245, 0.96), rgba(240, 224, 192, 0.96));
@@ -638,14 +635,13 @@
       position: relative;
     }
 
-    /* Bottom Roller + Interactive Silk Tassel */
     .bottom-roller-wrap {
       position: relative;
       width: 94%;
       margin: -2px auto 0;
       z-index: 6;
       cursor: grab;
-      touch-action: pan-x;
+      touch-action: pan-y;
     }
 
     .bottom-roller-wrap:active {
@@ -708,7 +704,6 @@
       display: none;
     }
 
-    /* Live Countdown & Calendar Actions */
     .countdown-strip {
       margin-top: 22px;
       padding: 14px 12px;
@@ -1222,16 +1217,13 @@
         </linearGradient>
       </defs>
       <g id="toran-group" class="toran-sway">
-        <!-- Scalloped Garland Chains -->
         <path d="M0,4 Q53,36 107,6 Q161,36 215,6 Q269,36 323,6 Q377,36 430,4" fill="none" stroke="url(#toranGold)" stroke-width="2"/>
         <path d="M0,2 Q53,24 107,3 Q161,24 215,3 Q269,24 323,3 Q377,24 430,2" fill="none" stroke="#145443" stroke-width="1.5" stroke-dasharray="3 3"/>
-        <!-- Hanging Jasmine & Rose Buds -->
         <g fill="#fbf6ec" stroke="#d8b467" stroke-width="0.9">
           <circle cx="53" cy="22" r="4.5"/><path d="M53,27 L50,36 L56,36 Z" fill="#7a1c2e"/>
           <circle cx="161" cy="22" r="4.5"/><path d="M161,27 L158,36 L164,36 Z" fill="#7a1c2e"/>
           <circle cx="269" cy="22" r="4.5"/><path d="M269,27 L266,36 L272,36 Z" fill="#7a1c2e"/>
           <circle cx="377" cy="22" r="4.5"/><path d="M377,27 L374,36 L380,36 Z" fill="#7a1c2e"/>
-          <!-- Center Jhumar Drop -->
           <circle cx="215" cy="11" r="5" fill="#d8b467"/>
           <path d="M215,16 L209,28 L221,28 Z" fill="#7a1c2e"/>
           <circle cx="215" cy="33" r="3" fill="#fbf6ec"/>
@@ -1259,7 +1251,6 @@
          1. OPENING 3D ROYAL VELVET INVITATION FOLDER
          ====================================================================== -->
     <div id="opening-overlay">
-      <!-- Dusk Haveli Silhouette & Lanterns -->
       <svg class="haveli-backdrop" viewBox="0 0 430 820" preserveAspectRatio="xMidYMax slice">
         <defs>
           <radialGradient id="duskMoon" cx="50%" cy="22%" r="45%">
@@ -1269,13 +1260,11 @@
           </radialGradient>
         </defs>
         <rect width="430" height="820" fill="url(#duskMoon)"/>
-        <!-- Twinkling Stars -->
         <g fill="#f2d78c" opacity="0.65">
           <circle cx="62" cy="75" r="1.5"/><circle cx="145" cy="48" r="1.2"/>
           <circle cx="295" cy="64" r="1.8"/><circle cx="372" cy="95" r="1.4"/>
           <circle cx="95" cy="140" r="1.1"/><circle cx="340" cy="150" r="1.2"/>
         </g>
-        <!-- Hanging Brass Fanoos Lanterns -->
         <g class="lantern-swing">
           <line x1="68" y1="0" x2="68" y2="95" stroke="#d8b467" stroke-width="1.2"/>
           <path d="M58,95 L78,95 L83,115 L74,132 L62,132 L53,115 Z" fill="#2a160c" stroke="#d8b467" stroke-width="1.4"/>
@@ -1286,10 +1275,8 @@
           <path d="M352,115 L372,115 L377,135 L368,152 L356,152 L347,135 Z" fill="#2a160c" stroke="#d8b467" stroke-width="1.4"/>
           <ellipse cx="362" cy="133" rx="7" ry="11" fill="#ffcf6e" opacity="0.85"/>
         </g>
-        <!-- Mughal Haveli & Chhatri Domes Silhouette at Bottom -->
         <path d="M0,820 L0,670 L35,670 L35,640 Q55,610 75,640 L75,670 L130,670 L130,625 Q165,585 200,625 L200,610 Q215,585 230,610 L230,625 Q265,585 300,625 L300,670 L355,670 L355,640 Q375,610 395,640 L395,670 L430,670 L430,820 Z"
               fill="#04100d" stroke="rgba(216,180,103,0.28)" stroke-width="1.2"/>
-        <!-- Glowing Jharokha Windows -->
         <g fill="#f2c464" opacity="0.42">
           <path d="M48,690 Q55,678 62,690 L62,715 L48,715 Z"/>
           <path d="M155,675 Q165,660 175,675 L175,710 L155,710 Z"/>
@@ -1301,17 +1288,14 @@
 
       <!-- 3D Book Folder -->
       <div class="book-stage" id="book-stage">
-        <!-- Inner Parchment Reveal Peek -->
         <div class="book-inside-page">
           <p class="section-kicker" style="font-size:11px;">Dawat-e-Nikah</p>
           <h2 class="serif" style="font-size:30px; color:var(--emerald); margin:8px 0;">Ayaan &amp; Zoya</h2>
           <p style="font-size:13px; color:var(--ink-muted);">20 December 2026 • Lucknow</p>
         </div>
 
-        <!-- Front Deep Emerald Velvet Cover -->
         <div class="book-cover" id="book-cover">
           <div class="cover-zardozi-frame">
-            <!-- Top Mughal Arch & Crescent Finial -->
             <div style="text-align:center;">
               <svg width="150" height="58" viewBox="0 0 150 58">
                 <path d="M15,54 Q45,50 75,16 Q105,50 135,54" fill="none" stroke="#d8b467" stroke-width="1.6"/>
@@ -1324,12 +1308,10 @@
               </p>
             </div>
 
-            <!-- Center Wax Seal with Couple Monogram -->
             <div class="wax-seal-btn" id="wax-seal">
               <div id="seal-crest-slot"></div>
             </div>
 
-            <!-- Bottom Title & Ornate Motif -->
             <div style="text-align:center;">
               <h1 class="gold-foil-text serif" style="font-size:28px; font-weight:700; letter-spacing:0.04em;" id="cover-couple-names">
                 Ayaan &amp; Zoya
@@ -1342,7 +1324,6 @@
         </div>
       </div>
 
-      <!-- Tap CTA -->
       <button class="open-cta-pill" id="open-invite-btn">
         ✦ Dawat-nama kholein ✦
       </button>
@@ -1353,7 +1334,6 @@
          ====================================================================== -->
     <section id="hero-section">
       <div class="hero-arch-card">
-        <!-- Ceremonial Header -->
         <div>
           <p class="serif" style="font-size:17px; font-style:italic; color:var(--gold-antique);">
             Bismillah-ir-Rahman-ir-Rahim
@@ -1363,12 +1343,8 @@
           </p>
         </div>
 
-        <!-- Illustrated Royal Couple Miniature Frame (Photo 1) -->
-        <div class="hero-portrait-backdrop" id="hero-photo-box">
-          <!-- Populated dynamically from CONFIG.photos[0] or bespoke Mughal Miniature SVG -->
-        </div>
+        <div class="hero-portrait-backdrop" id="hero-photo-box"></div>
 
-        <!-- Family & Couple Names -->
         <div style="width:100%;">
           <p style="font-size:13px; color:var(--ink-muted); margin-bottom:4px;">
             Saath mein unke parivaar
@@ -1387,12 +1363,10 @@
           </p>
         </div>
 
-        <!-- Warm Hinglish Invitation Line -->
         <p class="serif" style="font-size:16.5px; line-height:1.4; color:var(--ink-dark); max-width:300px; margin-top:6px;">
           “Aap sabhi ko ahle-khana ke saath pur-khuloos dawat dete hain ke hamari khushiyon mein shareek hon.”
         </p>
 
-        <!-- Scroll Down Cue -->
         <div class="scroll-cue">
           <span>Neeche Scroll Karein</span>
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -1420,13 +1394,10 @@
       </p>
 
       <div class="farman-wrapper reveal-text">
-        <!-- Top Brass Rod -->
         <div class="scroll-rod"></div>
 
-        <!-- Unrolling Parchment -->
         <div class="farman-body" id="farman-body">
           <div class="farman-inner-border">
-            <!-- Corner Rose Ornaments -->
             <p class="serif" style="font-size:15px; font-style:italic; color:var(--crimson);">
               Ba-fazl-e-Khuda
             </p>
@@ -1449,14 +1420,12 @@
               </p>
             </div>
 
-            <!-- Small Wax Stamp -->
             <div style="width:44px; height:44px; border-radius:50%; background:radial-gradient(circle at 35% 30%, #9e273e, #59111f); border:1.5px solid var(--gold-foil); display:flex; align-items:center; justify-content:center; color:var(--gold-champagne); font-family:var(--font-serif); font-weight:700; font-size:14px;" id="farman-mini-seal">
               A&amp;Z
             </div>
           </div>
         </div>
 
-        <!-- Bottom Roller + Draggable/Tappable Silk Tassel -->
         <div class="bottom-roller-wrap" id="farman-pull-handle">
           <div class="scroll-rod"></div>
           <div class="tassel-handle">
@@ -1526,7 +1495,6 @@
               <stop offset="100%" stop-color="#9f7324"/>
             </linearGradient>
           </defs>
-          <!-- Repeating Mughal Arches & Mehfil Silhouettes in Miniature Style -->
           <g stroke="url(#stripGold)" stroke-width="1.5" fill="none">
             <path d="M10,88 L10,36 Q35,12 60,36 L60,88"/>
             <path d="M120,88 L120,36 Q145,12 170,36 L170,88"/>
@@ -1536,50 +1504,42 @@
             <path d="M560,88 L560,36 Q585,12 610,36 L610,88"/>
             <path d="M670,88 L670,36 Q695,12 720,36 L720,88"/>
           </g>
-          <!-- Musician 1: Sitar Player -->
           <g transform="translate(22, 36)" fill="#0c3b2e" stroke="#d8b467" stroke-width="1.2">
             <circle cx="13" cy="10" r="5.5"/>
             <path d="M4,46 Q13,20 22,46 Z"/>
             <line x1="2" y1="36" x2="26" y2="14" stroke="#e5c67b" stroke-width="2"/>
             <circle cx="4" cy="36" r="4" fill="#9f7324"/>
           </g>
-          <!-- Brass Lantern & Floral Urn -->
           <g transform="translate(82, 26)" fill="#7a1c2e" stroke="#d8b467" stroke-width="1.2">
             <path d="M4,58 L16,58 L13,44 L7,44 Z"/>
             <circle cx="10" cy="38" r="6" fill="#e5c67b"/>
             <path d="M10,10 L10,28" stroke="#9f7324"/>
           </g>
-          <!-- Musician 2: Tabla Player -->
           <g transform="translate(132, 36)" fill="#241023" stroke="#d8b467" stroke-width="1.2">
             <circle cx="13" cy="10" r="5.5"/>
             <path d="M4,46 Q13,20 22,46 Z"/>
             <rect x="2" y="38" width="8" height="9" rx="2" fill="#9f7324"/>
             <rect x="14" y="39" width="7" height="8" rx="2" fill="#9f7324"/>
           </g>
-          <!-- Royal Palanquin / Doli -->
           <g transform="translate(232, 26)" fill="#7a1c2e" stroke="#d8b467" stroke-width="1.4">
             <line x1="-10" y1="44" x2="56" y2="44" stroke="#9f7324" stroke-width="2.5"/>
             <path d="M6,44 L6,22 Q23,4 40,22 L40,44 Z"/>
             <circle cx="23" cy="8" r="3" fill="#e5c67b"/>
           </g>
-          <!-- Dancing Peacock Motif -->
           <g transform="translate(348, 30)" fill="#0c3b2e" stroke="#d8b467" stroke-width="1.2">
             <path d="M18,48 Q2,34 8,14 Q18,24 22,44 Z"/>
             <circle cx="24" cy="24" r="3.5"/>
             <path d="M22,48 L28,48 L25,30 Z" fill="#9f7324"/>
           </g>
-          <!-- Musician 3: Shehnai / Flute -->
           <g transform="translate(462, 36)" fill="#0c3b2e" stroke="#d8b467" stroke-width="1.2">
             <circle cx="13" cy="10" r="5.5"/>
             <path d="M4,46 Q13,20 22,46 Z"/>
             <path d="M16,15 L30,22 L28,25 L15,17 Z" fill="#e5c67b"/>
           </g>
-          <!-- Royal Chhatri & Attardaan -->
           <g transform="translate(572, 28)" fill="#7a1c2e" stroke="#d8b467" stroke-width="1.2">
             <path d="M4,54 L22,54 L17,36 L9,36 Z"/>
             <path d="M13,36 L13,18 L18,12 L8,12 L13,18" fill="#e5c67b"/>
           </g>
-          <!-- Repeating Sitar & Lantern -->
           <g transform="translate(682, 36)" fill="#241023" stroke="#d8b467" stroke-width="1.2">
             <circle cx="13" cy="10" r="5.5"/>
             <path d="M4,46 Q13,20 22,46 Z"/>
@@ -1606,9 +1566,7 @@
         Swipe karein har rasm ki tafseel dekhne ke liye
       </p>
 
-      <div class="carousel-3d-stage" id="functions-carousel">
-        <!-- Cards injected dynamically from CONFIG.functions -->
-      </div>
+      <div class="carousel-3d-stage" id="functions-carousel"></div>
 
       <div class="carousel-controls">
         <button class="nav-circle-btn" id="fn-prev" aria-label="Previous Function">‹</button>
@@ -1634,9 +1592,7 @@
         Do dilon ke milan ki khubsurat jhalkiyan
       </p>
 
-      <div class="journey-stage" id="journey-carousel">
-        <!-- Story Cards injected dynamically -->
-      </div>
+      <div class="journey-stage" id="journey-carousel"></div>
 
       <div class="carousel-controls">
         <button class="nav-circle-btn" id="story-prev" aria-label="Previous Memory">‹</button>
@@ -1657,20 +1613,17 @@
          ====================================================================== -->
     <section id="walima-section">
       <div class="shahi-dawat-card reveal-text">
-        <!-- Gentle Sparkles -->
         <span class="sparkle-dot" style="top:24px; left:28px;"></span>
         <span class="sparkle-dot" style="top:54px; right:32px; animation-delay:0.9s;"></span>
         <span class="sparkle-dot" style="bottom:36px; left:36px; animation-delay:1.6s;"></span>
         <span class="sparkle-dot" style="bottom:28px; right:26px; animation-delay:0.4s;"></span>
 
-        <!-- Swaying Mughal Chandelier (Fanoos) -->
         <div class="chandelier-wrap">
           <svg viewBox="0 0 120 82" width="120" height="82">
             <line x1="60" y1="0" x2="60" y2="20" stroke="#e5c67b" stroke-width="1.5"/>
             <path d="M24,42 Q60,16 96,42" fill="none" stroke="#e5c67b" stroke-width="1.8"/>
             <path d="M36,56 Q60,36 84,56" fill="none" stroke="#d8b467" stroke-width="1.4"/>
             <circle cx="60" cy="22" r="4" fill="#fff0be"/>
-            <!-- Hanging Crystal & Candle Drops -->
             <g fill="#ffda79">
               <circle cx="24" cy="42" r="3.5"/><path d="M24,46 L21,55 L27,55 Z" fill="#e5c67b"/>
               <circle cx="96" cy="42" r="3.5"/><path d="M96,46 L93,55 L99,55 Z" fill="#e5c67b"/>
@@ -1720,36 +1673,27 @@
       <h2 class="section-title reveal-text">Venue &amp; Directions</h2>
 
       <div class="map-card reveal-text">
-        <!-- Custom Illustrated Miniature Map -->
         <div class="illustrated-map-box" id="map-tap-area" title="Tap to open in Google Maps">
           <svg viewBox="0 0 380 195" width="100%" height="100%" preserveAspectRatio="xMidYMid slice">
             <rect width="380" height="195" fill="#f3e6ce"/>
-            <!-- Subtle Parchment Grid & River Gomti Illustration -->
             <path d="M0,152 Q110,122 210,155 T380,138 L380,195 L0,195 Z" fill="#cbe0da" opacity="0.75"/>
             <path d="M0,152 Q110,122 210,155 T380,138" fill="none" stroke="#8ab5aa" stroke-width="2"/>
-            <!-- Heritage Park Gardens -->
             <circle cx="75" cy="65" r="32" fill="#dce7d5" stroke="#b6cba8" stroke-width="1"/>
             <circle cx="315" cy="52" r="28" fill="#dce7d5" stroke="#b6cba8" stroke-width="1"/>
-            <!-- Decorative Miniature Trees -->
             <g fill="#1c5c49" opacity="0.75">
               <circle cx="65" cy="58" r="6"/><circle cx="84" cy="68" r="5"/>
               <circle cx="308" cy="48" r="6"/><circle cx="324" cy="56" r="5"/>
               <circle cx="155" cy="112" r="5"/><circle cx="290" cy="115" r="5"/>
             </g>
-            <!-- Roads -->
             <path d="M25,175 Q115,105 180,95 T355,35" fill="none" stroke="#ffffff" stroke-width="10" stroke-linecap="round"/>
             <path d="M25,175 Q115,105 180,95 T355,35" fill="none" stroke="#d8b467" stroke-width="1.5"/>
-            <!-- Animated Gold Route -->
             <path class="gold-route-path" d="M48,158 Q125,102 180,95 Q218,90 245,88" fill="none" stroke="#7a1c2e" stroke-width="3" stroke-linecap="round"/>
-            <!-- Landmark Labels -->
             <text x="42" y="142" font-family="Montserrat, sans-serif" font-size="10" fill="#5c4938" font-weight="600">Hazratganj Crossing</text>
             <text x="200" y="176" font-family="Montserrat, sans-serif" font-size="10" fill="#3a6b5e" font-style="italic">Gomti Riverfront</text>
-            <!-- Haveli Miniature Icon at Destination -->
             <g transform="translate(222, 66)">
               <path d="M4,24 L4,12 Q14,2 24,12 Q34,2 44,12 L44,24 Z" fill="#0c3b2e" stroke="#d8b467" stroke-width="1.4"/>
               <circle cx="24" cy="5" r="2.5" fill="#d8b467"/>
             </g>
-            <!-- Bouncing Royal Pin -->
             <g class="venue-pin-bounce">
               <path d="M245,42 C234,42 226,50 226,60 C226,73 245,88 245,88 C245,88 264,73 264,60 C264,50 256,42 245,42 Z"
                     fill="#7a1c2e" stroke="#f2d78c" stroke-width="2"/>
@@ -1809,7 +1753,6 @@
         </p>
       </div>
 
-      <!-- Glowing Brass Lanterns / Diyas Row at the Bottom -->
       <div style="margin-top:26px; display:flex; justify-content:center;">
         <svg width="260" height="54" viewBox="0 0 260 54" aria-hidden="true">
           <g transform="translate(30, 8)">
@@ -1905,18 +1848,16 @@
         time: "7:30 PM Onwards",
         place: "Noor-e-Mahal Lawn, Civil Lines, Lucknow"
       },
-      // Leave photo URLs empty ("") to display bespoke Mughal miniature art portraits,
-      // or paste direct image URLs (with automatic illustrated fallback on error).
       photos: [
         { url: "", caption: "Pehli mulaqat se le kar hamesha ke saath tak — ek khoobsurat safar." },
         { url: "", caption: "Sham-e-Awadh ki roshni mein do khandaanon ka milan." },
         { url: "", caption: "Duaon aur mohabbaton se saja hamara naya aashiyana." }
       ],
-      musicUrl: "" // Leave empty for procedural Web Audio API Santoor/Flute/Tanpura raga
+      musicUrl: ""
     };
 
     /* ==========================================================================
-       2. BESPOKE SVG ART GENERATORS (MONOGRAM CREST, ROSES, SCENES, PORTRAITS)
+       2. BESPOKE SVG ART GENERATORS
        ========================================================================== */
     const initials = `${CONFIG.groom.name.trim()[0]}&${CONFIG.bride.name.trim()[0]}`;
 
@@ -1925,17 +1866,13 @@
       const fillAccent = darkBg ? "#e5c67b" : "#0c3b2e";
       return `
         <svg width="${size}" height="${size}" viewBox="0 0 100 100" aria-hidden="true">
-          <!-- Mughal Cusped Arch Crest -->
           <path d="M50,10 Q64,22 76,30 Q84,52 72,74 Q50,88 50,92 Q50,88 28,74 Q16,52 24,30 Q36,22 50,10 Z"
                 fill="none" stroke="${strokeColor}" stroke-width="2"/>
           <path d="M50,16 Q61,26 70,33 Q76,51 67,69 Q50,81 50,85 Q50,81 33,69 Q24,51 30,33 Q39,26 50,16 Z"
                 fill="none" stroke="${strokeColor}" stroke-width="0.9" stroke-dasharray="2 2"/>
-          <!-- Crown / Crescent Finial -->
           <circle cx="50" cy="7" r="2.5" fill="${strokeColor}"/>
-          <!-- Arabesque Side Flourishes -->
           <path d="M18,46 Q8,42 12,32 Q18,34 20,42" fill="none" stroke="${strokeColor}" stroke-width="1.3"/>
           <path d="M82,46 Q92,42 88,32 Q82,34 80,42" fill="none" stroke="${strokeColor}" stroke-width="1.3"/>
-          <!-- Monogram Initials -->
           <text x="50" y="57" text-anchor="middle" font-family="Cormorant Garamond, serif"
                 font-weight="700" font-size="24" fill="${fillAccent}" letter-spacing="1">
             ${initials}
@@ -1956,15 +1893,12 @@
               <stop offset="100%" stop-color="#4e0c19"/>
             </radialGradient>
           </defs>
-          <!-- Emerald Leaves -->
           <path d="M18,52 Q4,42 12,26 Q26,34 24,50 Z" fill="#145443" stroke="#d8b467" stroke-width="0.8"/>
           <path d="M52,18 Q42,4 26,12 Q34,26 50,24 Z" fill="#0c3b2e" stroke="#d8b467" stroke-width="0.8"/>
           <path d="M46,44 Q64,46 60,62 Q44,58 44,46 Z" fill="#145443" stroke="#d8b467" stroke-width="0.8"/>
-          <!-- Layered Damask Rose Petals -->
           <circle cx="30" cy="30" r="19" fill="url(#roseGrad)" stroke="#e5c67b" stroke-width="0.9"/>
           <path d="M19,28 Q26,15 39,22 Q44,34 32,41 Q20,38 19,28 Z" fill="none" stroke="#f4b6c2" stroke-width="1.1"/>
           <path d="M24,29 Q29,21 36,26 Q38,33 30,36 Q24,34 24,29 Z" fill="none" stroke="#ffe0e6" stroke-width="1"/>
-          <!-- Small Rosebud -->
           <circle cx="52" cy="28" r="8" fill="url(#roseGrad)" stroke="#e5c67b" stroke-width="0.7"/>
           <circle cx="28" cy="52" r="8" fill="url(#roseGrad)" stroke="#e5c67b" stroke-width="0.7"/>
         </svg>
@@ -1975,10 +1909,8 @@
       if (type === "haldi") {
         return `
           <svg viewBox="0 0 156 126" width="156" height="126">
-            <!-- Marigold Strings -->
             <path d="M20,0 L20,65 M45,0 L45,50 M111,0 L111,50 M136,0 L136,65" stroke="#e6b83a" stroke-width="3" stroke-dasharray="6 3"/>
             <circle cx="20" cy="68" r="6" fill="#ff9f1c"/><circle cx="136" cy="68" r="6" fill="#ff9f1c"/>
-            <!-- Brass Urli Bowl with Marigold Petals & Haldi -->
             <ellipse cx="78" cy="86" rx="34" ry="10" fill="#f5c542" stroke="#fff0be" stroke-width="1.2"/>
             <path d="M44,86 Q48,112 78,112 Q108,112 112,86 Z" fill="#b08432" stroke="#f2d78c" stroke-width="1.4"/>
             <circle cx="68" cy="84" r="4" fill="#ff7b00"/><circle cx="86" cy="85" r="4" fill="#ff7b00"/>
@@ -1988,11 +1920,9 @@
       if (type === "mehendi") {
         return `
           <svg viewBox="0 0 156 126" width="156" height="126">
-            <!-- Hanging Lantern & Tabla/Sitar Mehfil -->
             <line x1="78" y1="0" x2="78" y2="24" stroke="#f2d78c" stroke-width="1.5"/>
             <path d="M68,24 L88,24 L92,40 L84,52 L72,52 L64,40 Z" fill="#7a1c2e" stroke="#f2d78c" stroke-width="1.3"/>
             <circle cx="78" cy="38" r="5" fill="#ffd97d"/>
-            <!-- Ornate Henna Mandala Palm -->
             <circle cx="78" cy="86" r="24" fill="none" stroke="#e5c67b" stroke-width="1.4"/>
             <circle cx="78" cy="86" r="15" fill="none" stroke="#e5c67b" stroke-width="1" stroke-dasharray="3 2"/>
             <circle cx="78" cy="86" r="5" fill="#e5c67b"/>
@@ -2002,12 +1932,9 @@
       if (type === "nikah") {
         return `
           <svg viewBox="0 0 156 126" width="156" height="126">
-            <!-- Mughal Cusped Nikah Arch & Floral Curtain -->
             <path d="M26,118 L26,52 Q52,22 78,14 Q104,22 130,52 L130,118" fill="none" stroke="#f2d78c" stroke-width="2.2"/>
             <path d="M36,118 L36,56 Q57,32 78,24 Q99,32 120,56 L120,118" fill="none" stroke="#d8b467" stroke-width="1"/>
-            <!-- Crescent & Star -->
             <circle cx="78" cy="48" r="10" fill="none" stroke="#f2d78c" stroke-width="1.5"/>
-            <!-- Nikah Cushions (Masnad) -->
             <rect x="46" y="96" width="26" height="14" rx="6" fill="#7a1c2e" stroke="#f2d78c" stroke-width="1.2"/>
             <rect x="84" y="96" width="26" height="14" rx="6" fill="#7a1c2e" stroke="#f2d78c" stroke-width="1.2"/>
           </svg>
@@ -2015,11 +1942,9 @@
       }
       return `
         <svg viewBox="0 0 156 126" width="156" height="126">
-          <!-- Royal Chandelier & Champagne/Sherbet Goblets -->
           <path d="M44,24 Q78,6 112,24" fill="none" stroke="#f2d78c" stroke-width="1.8"/>
           <circle cx="78" cy="14" r="4" fill="#fff0be"/>
           <circle cx="44" cy="28" r="3" fill="#ffd97d"/><circle cx="112" cy="28" r="3" fill="#ffd97d"/>
-          <!-- Mughal Palace Domes -->
           <path d="M34,114 L34,76 Q56,48 78,76 Q100,48 122,76 L122,114 Z" fill="#7a1c2e" stroke="#f2d78c" stroke-width="1.5"/>
           <path d="M66,114 L66,92 Q78,80 90,92 L90,114 Z" fill="#f2d78c" opacity="0.85"/>
         </svg>
@@ -2042,17 +1967,14 @@
             </linearGradient>
           </defs>
           <rect width="220" height="240" fill="url(#miniBg${variant})"/>
-          <!-- Golden Moon & Arch -->
           <circle cx="110" cy="78" r="44" fill="#f2d78c" opacity="0.22"/>
           <path d="M24,235 L24,95 Q67,38 110,24 Q153,38 196,95 L196,235" fill="none" stroke="#e5c67b" stroke-width="1.8"/>
-          <!-- Groom Silhouette in Sherwani & Turban -->
           <g transform="translate(56, 98)">
             <path d="M18,24 Q30,8 42,24 L40,34 L20,34 Z" fill="#e5c67b"/>
             <circle cx="30" cy="36" r="11" fill="#f2d4b8"/>
             <path d="M8,136 L14,54 Q30,46 46,54 L52,136 Z" fill="#fbf6ec" stroke="#d8b467" stroke-width="1.4"/>
             <line x1="30" y1="52" x2="30" y2="136" stroke="#9f7324" stroke-width="1.4"/>
           </g>
-          <!-- Bride Silhouette in Lehenga & Dupatta -->
           <g transform="translate(106, 104)">
             <path d="M12,32 Q28,12 44,32 L52,130 L4,130 Z" fill="#9e273e" stroke="#f2d78c" stroke-width="1.3"/>
             <circle cx="28" cy="32" r="10.5" fill="#f2d4b8"/>
@@ -2067,20 +1989,17 @@
        3. POPULATE DOM FROM CONFIG OBJECT
        ========================================================================== */
     function initContent() {
-      // Inject Crests
       document.getElementById("seal-crest-slot").innerHTML = createRoyalCrestSVG(76, true);
       document.getElementById("closing-crest-slot").innerHTML = createRoyalCrestSVG(82, false);
       document.querySelectorAll(".divider-crest").forEach(el => {
         el.innerHTML = createRoyalCrestSVG(44, false);
       });
 
-      // Inject Corner Roses
       document.getElementById("rose-tl").innerHTML = createCornerRoseSVG(false, false);
       document.getElementById("rose-tr").innerHTML = createCornerRoseSVG(true, false);
       document.getElementById("rose-bl").innerHTML = createCornerRoseSVG(false, true);
       document.getElementById("rose-br").innerHTML = createCornerRoseSVG(true, true);
 
-      // Names & Parents
       const shortNames = `${CONFIG.groom.name.split(" ")[0]} & ${CONFIG.bride.name.split(" ")[0]}`;
       document.getElementById("cover-couple-names").textContent = shortNames;
       document.getElementById("farman-mini-seal").textContent = initials;
@@ -2088,18 +2007,15 @@
       document.getElementById("hero-groom-parents").textContent = `Walad: ${CONFIG.groom.father} & ${CONFIG.groom.mother}`;
       document.getElementById("hero-bride-parents").textContent = `Dukhtar: ${CONFIG.bride.father} & ${CONFIG.bride.mother}`;
 
-      // Farman & Venue
       document.getElementById("farman-date").textContent = CONFIG.nikah.dayAndDate;
       document.getElementById("farman-time").textContent = CONFIG.nikah.timeDisplay;
       document.getElementById("farman-venue").textContent = CONFIG.venue.name;
       document.getElementById("farman-city").textContent = CONFIG.venue.shortCity;
 
-      // Walima
       document.getElementById("walima-date").textContent = CONFIG.walima.dayDate;
       document.getElementById("walima-time").textContent = CONFIG.walima.time;
       document.getElementById("walima-place").textContent = CONFIG.walima.place;
 
-      // Venue & Directions
       document.getElementById("venue-name-text").textContent = CONFIG.venue.name;
       document.getElementById("venue-address-text").textContent = CONFIG.venue.fullAddress;
       document.getElementById("directions-link").href = CONFIG.venue.mapsUrl;
@@ -2107,11 +2023,9 @@
         window.open(CONFIG.venue.mapsUrl, "_blank", "noopener,noreferrer");
       });
 
-      // Closing Families
       document.getElementById("closing-groom-family").textContent = `${CONFIG.groom.father} & ${CONFIG.groom.mother}`;
       document.getElementById("closing-bride-family").textContent = `${CONFIG.bride.father} & ${CONFIG.bride.mother}`;
 
-      // Hero Photo 1 (with illustrated fallback)
       const heroPhotoBox = document.getElementById("hero-photo-box");
       const p1 = CONFIG.photos[0];
       if (p1 && p1.url) {
@@ -2124,7 +2038,6 @@
         heroPhotoBox.innerHTML = createCoupleMiniatureSVG(0);
       }
 
-      // Split Groom & Bride names into animated spans
       prepareCharAnimation("hero-groom-name", CONFIG.groom.name);
       prepareCharAnimation("hero-bride-name", CONFIG.bride.name);
     }
@@ -2148,7 +2061,7 @@
     }
 
     /* ==========================================================================
-       4. WEB AUDIO API AMBIENT ROYAL RAGA SYNTHESIZER (SANTOOR + TANPURA)
+       4. WEB AUDIO API AMBIENT ROYAL RAGA SYNTHESIZER
        ========================================================================== */
     class RoyalAudioEngine {
       constructor() {
@@ -2181,6 +2094,7 @@
         }
 
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
         if (!this.ctx) {
           this.ctx = new AudioCtx();
           this.masterGain = this.ctx.createGain();
@@ -2189,9 +2103,8 @@
           this.startTanpuraDrone();
         }
         if (this.ctx.state === "suspended") {
-          this.ctx.resume();
+          this.ctx.resume().catch(() => {});
         }
-        // 2-second smooth fade in
         this.masterGain.gain.cancelScheduledValues(this.ctx.currentTime);
         this.masterGain.gain.setValueAtTime(0.001, this.ctx.currentTime);
         this.masterGain.gain.exponentialRampToValueAtTime(0.22, this.ctx.currentTime + 2.0);
@@ -2217,7 +2130,6 @@
       }
 
       startTanpuraDrone() {
-        // Warm C3 (Sa) + G3 (Pa) drone
         [130.81, 196.00, 261.63].forEach((freq, i) => {
           const osc = this.ctx.createOscillator();
           const gain = this.ctx.createGain();
@@ -2240,7 +2152,7 @@
         osc1.type = "triangle";
         osc2.type = "sine";
         osc1.frequency.setValueAtTime(freq, now);
-        osc2.frequency.setValueAtTime(freq * 2, now); // Octave shimmer
+        osc2.frequency.setValueAtTime(freq * 2, now);
 
         env.gain.setValueAtTime(0.001, now);
         env.gain.linearRampToValueAtTime(0.24, now + 0.04);
@@ -2262,7 +2174,6 @@
 
       scheduleSantoorMelody() {
         if (this.melodyTimer) clearInterval(this.melodyTimer);
-        // Raga Yaman inspired gentle notes (C4, D4, E4, F#4, G4, A4, B4, C5)
         const scale = [261.63, 293.66, 329.63, 369.99, 392.00, 440.00, 493.88, 523.25];
         const pattern = [0, 2, 4, 3, 4, 6, 7, 6, 4, 2, 1, 0];
         let step = 0;
@@ -2279,7 +2190,7 @@
     const royalAudio = new RoyalAudioEngine();
 
     /* ==========================================================================
-       5. PARTICLE ENGINE (FALLING ROSE PETALS & GOLD SPARKLES)
+       5. PARTICLE ENGINE
        ========================================================================== */
     const canvas = document.getElementById("petal-canvas");
     const ctx = canvas.getContext("2d");
@@ -2346,7 +2257,6 @@
             ctx.arc(0, 0, p.size, 0, Math.PI * 2);
             ctx.fill();
           } else {
-            // Rose Petal Shape
             ctx.fillStyle = "#9e273e";
             ctx.beginPath();
             ctx.moveTo(0, -p.size);
@@ -2372,7 +2282,7 @@
     window.addEventListener("resize", resizeCanvas);
 
     /* ==========================================================================
-       6. OPENING 3D FOLDER INTERACTION
+       6. OPENING 3D FOLDER INTERACTION (TAP OR SWIPE TO OPEN)
        ========================================================================== */
     const openingOverlay = document.getElementById("opening-overlay");
     const bookCover = document.getElementById("book-cover");
@@ -2384,17 +2294,14 @@
       if (inviteOpened) return;
       inviteOpened = true;
 
-      // 1. Start Music smoothly
       royalAudio.start();
 
-      // 2. Crack seal & swing open 3D velvet cover
       waxSeal.classList.add("cracked");
       openBtn.style.opacity = "0";
       setTimeout(() => {
         bookCover.classList.add("is-open");
       }, 220);
 
-      // 3. Zoom camera into First Page & reveal ambient elements
       setTimeout(() => {
         openingOverlay.classList.add("zoom-exit");
         document.getElementById("top-toran").classList.add("visible");
@@ -2412,6 +2319,21 @@
 
     bookCover.addEventListener("click", openRoyalInvitation);
     openBtn.addEventListener("click", openRoyalInvitation);
+
+    // Auto-open invitation if user swipes or scrolls on the cover screen
+    let coverTouchStartY = 0;
+    openingOverlay.addEventListener("touchstart", (e) => {
+      coverTouchStartY = e.touches[0].clientY;
+    }, { passive: true });
+    openingOverlay.addEventListener("touchmove", (e) => {
+      if (Math.abs(e.touches[0].clientY - coverTouchStartY) > 25) {
+        openRoyalInvitation();
+      }
+    }, { passive: true });
+    openingOverlay.addEventListener("wheel", () => {
+      openRoyalInvitation();
+    }, { passive: true });
+
     document.getElementById("music-toggle").addEventListener("click", () => royalAudio.toggle());
 
     /* ==========================================================================
@@ -2459,7 +2381,6 @@
       }
     });
 
-    // Live Countdown Timer
     function updateCountdown() {
       const target = new Date(CONFIG.nikah.isoDateTimeIST).getTime();
       const now = Date.now();
@@ -2478,12 +2399,10 @@
     setInterval(updateCountdown, 1000);
     updateCountdown();
 
-    // Google Calendar Link & .ICS File Download
     function setupCalendarLinks() {
       const title = encodeURIComponent(`Dawat-e-Nikah: ${CONFIG.groom.name} & ${CONFIG.bride.name}`);
       const details = encodeURIComponent(`Aap sabhi ko ahle-khana ke saath pur-khuloos dawat hai. Venue: ${CONFIG.venue.fullAddress}`);
       const location = encodeURIComponent(CONFIG.venue.fullAddress);
-      // 20 Dec 2026 8:00 PM IST -> 14:30 UTC
       const dates = "20261220T143000Z/20261220T180000Z";
       document.getElementById("google-cal-link").href =
         `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${title}&dates=${dates}&details=${details}&location=${location}`;
@@ -2517,7 +2436,7 @@
     }
 
     /* ==========================================================================
-       8. SWIPEABLE 3D CAROUSELS (FUNCTIONS & OUR JOURNEY)
+       8. SWIPEABLE 3D CAROUSELS
        ========================================================================== */
     function init3DCarousel({ containerId, dotsId, prevBtnId, nextBtnId, items, renderCardHTML }) {
       const container = document.getElementById(containerId);
@@ -2566,7 +2485,6 @@
       document.getElementById(prevBtnId).addEventListener("click", () => go(activeIndex - 1));
       document.getElementById(nextBtnId).addEventListener("click", () => go(activeIndex + 1));
 
-      // Touch Swipe Support (does not block vertical scroll)
       let startX = 0;
       let startY = 0;
       container.addEventListener("touchstart", (e) => {
@@ -2587,7 +2505,6 @@
     }
 
     function initAllCarousels() {
-      // 5. Wedding Functions 3D Arch Carousel
       init3DCarousel({
         containerId: "functions-carousel",
         dotsId: "fn-dots",
@@ -2614,7 +2531,6 @@
         `
       });
 
-      // 6. Our Journey 3D Gallery Carousel
       init3DCarousel({
         containerId: "journey-carousel",
         dotsId: "story-dots",
@@ -2636,7 +2552,7 @@
     }
 
     /* ==========================================================================
-       9. SCROLL PARALLAX (TORAN, CORNER ROSES, MEHFIL STRIP) & REVEALS
+       9. SCROLL PARALLAX & REVEALS
        ========================================================================== */
     const toranGroup = document.getElementById("toran-group");
     const mehfilTrack = document.getElementById("mehfil-track");
@@ -2655,17 +2571,14 @@
           const delta = Math.max(-12, Math.min(12, y - lastScrollY));
           lastScrollY = y;
 
-          // Swing top toran slightly with scroll velocity
           toranGroup.style.transform = `rotate(${delta * 0.25}deg)`;
 
-          // Subtle parallax on corner roses
           const floatOffset = Math.sin(y * 0.008) * 6;
           roseTL.style.transform = `translate3d(0, ${floatOffset}px, 0) rotate(${y * 0.02}deg)`;
           roseTR.style.transform = `translate3d(0, ${-floatOffset}px, 0) rotate(${-y * 0.02}deg)`;
           roseBL.style.transform = `translate3d(0, ${-floatOffset}px, 0) rotate(${-y * 0.015}deg)`;
           roseBR.style.transform = `translate3d(0, ${floatOffset}px, 0) rotate(${y * 0.015}deg)`;
 
-          // Shift horizontal Shahi Mehfil strip
           const shiftX = -((y * 0.28) % 330);
           mehfilTrack.style.transform = `translate3d(${shiftX}px, 0, 0)`;
 
@@ -2675,7 +2588,6 @@
       }
     }, { passive: true });
 
-    // IntersectionObserver for Blur-In Reveals
     const revealObserver = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
@@ -2686,7 +2598,6 @@
 
     document.querySelectorAll(".reveal-text").forEach(el => revealObserver.observe(el));
 
-    // Pause audio & animations when browser tab is hidden
     document.addEventListener("visibilitychange", () => {
       if (document.hidden) {
         if (animFrameId) {
